@@ -27,6 +27,23 @@
   <update_contact>contact_at_elementary.io</update_contact>
 
   <releases>
+    <release version="9.0.0" date="2026-12-07" urgency="medium">
+      <description>
+        <p>Improvements:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/gala/issues/1697">Implement "Toggle Maximized" gesture in Gala</issue>
+        <issue url="https://github.com/elementary/gala/issues/2917">Replace Meta.get_gnome_animations with reduce_motion</issue>
+        <issue url="https://github.com/elementary/gala/issues/1801">Allow switching workspaces in multitasking view via swiping</issue>
+        <issue url="https://github.com/elementary/gala/issues/1272">Multi-touch gestures on touch screen don't track 1:1</issue>
+        <issue url="https://github.com/elementary/gala/issues/2751">Disable touchegg in Secure Session</issue>
+        <issue url="https://github.com/elementary/settings-mouse-touchpad/issues/170">Restore or unmaximize window with, say, four-finger swipe down gesture on touchpad</issue>
+      </issues>
+    </release>
+
     <release version="8.6.2" date="2026-10-10" urgency="medium">
       <description>
         <p>Improvements:</p>
