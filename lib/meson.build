@@ -51,8 +51,8 @@ gala_lib_sources = files(
 
 gala_resources = gnome.compile_resources(
     'gala-resources',
-    join_paths(meson.global_source_root(), 'data', 'gala.gresource.xml'),
-    source_dir: join_paths(meson.global_source_root(), 'data'),
+    join_paths(meson.project_source_root(), 'data', 'gala.gresource.xml'),
+    source_dir: join_paths(meson.project_source_root(), 'data'),
     c_name: 'gala',
 )
 
@@ -77,6 +77,8 @@ config_h = configure_file(
 )
 
 gala_dep = declare_dependency(link_with: [gala_lib], include_directories: include_directories('.'))
+
+meson.override_dependency('gala', gala_dep)
 
 pkg.generate(
     gala_lib,

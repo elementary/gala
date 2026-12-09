@@ -34,7 +34,7 @@ jobs:
     - name: Install Dependencies
       run: |
         apt update
-        apt install -y gettext gsettings-desktop-schemas-dev libatk-bridge2.0-dev libclutter-1.0-dev libgee-0.8-dev libglib2.0-dev libgnome-desktop-4-dev libgnome-bg-4-dev libgranite-dev libgtk-3-dev libibus-1.0-dev ${{ matrix.mutter_pkg }} libsoup-3.0-dev libsqlite3-dev meson python3 systemd-dev valac valadoc
+        apt install -y gettext gsettings-desktop-schemas-dev libatk-bridge2.0-dev libgee-0.8-dev libglib2.0-dev libgnome-desktop-4-dev libgnome-bg-4-dev libibus-1.0-dev ${{ matrix.mutter_pkg }} libsqlite3-dev meson python3 systemd-dev valac valadoc
     - name: Build
       env:
         DESTDIR: out
@@ -66,26 +66,6 @@ jobs:
           meson build
           ninja -C build install
 
-  open-suse-leap:
-    runs-on: ubuntu-latest
-
-    container:
-      image: opensuse/leap:16.0
-
-    steps:
-      - name: Install dependencies
-        run: |
-          zypper addrepo https://download.opensuse.org/repositories/X11:Pantheon/16.0/X11:Pantheon.repo
-          zypper --gpg-auto-import-keys refresh
-          zypper --non-interactive install tar git desktop-file-utils gsettings-desktop-schemas-devel libatk-1_0-0 clutter-devel libgee-devel glib2-devel libgnome-desktop-4-devel granite6-devel granite-devel gtk3-devel gtk4-devel ibus-devel libhandy-devel mutter-devel sqlite3-devel meson vala valadoc gcc
-      - uses: actions/checkout@v7
-      - name: Build
-        env:
-          DESTDIR: out
-        run: |
-          meson build
-          ninja -C build install
-
   open-suse-tumbleweed:
     runs-on: ubuntu-latest
 
@@ -95,7 +75,7 @@ jobs:
     steps:
       - name: Install dependencies
         run: |
-          zypper --non-interactive install tar git desktop-file-utils gsettings-desktop-schemas-devel libatk-1_0-0 clutter-devel libgee-devel libglycin-devel glib2-devel libgnome-desktop-4-devel granite-devel gtk4-devel ibus-devel mutter-devel sqlite3-devel meson vala valadoc gcc
+          zypper --non-interactive install tar git desktop-file-utils gsettings-desktop-schemas-devel libatk-1_0-0 libgee-devel libglycin-devel glib2-devel libgnome-desktop-4-devel granite-devel gtk4-devel ibus-devel mutter-devel sqlite3-devel meson vala valadoc gcc
       - uses: actions/checkout@v7
       - name: Build
         env:
@@ -122,6 +102,46 @@ jobs:
           meson build
           ninja -C build install
 
+  debian-sid:
+    runs-on: ubuntu-latest
+
+    container:
+      image: debian:sid
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: gala
+
+    - name: Clone granite
+      uses: actions/checkout@v7
+      with:
+        repository: elementary/granite
+        ref: 7.8.1
+        path: granite
+
+    - name: Install Dependencies
+      run: |
+        apt update
+        apt install -y git gettext gsettings-desktop-schemas-dev libatk-bridge2.0-dev libgee-0.8-dev libglib2.0-dev libgnome-desktop-4-dev libgnome-bg-4-dev libibus-1.0-dev libjson-glib-dev libmutter-51-dev libmutter-test-51 libsqlite3-dev meson mutter-51-tests python3 sassc systemd-dev valac valadoc
+    - name: Install granite
+      run: |
+        cd granite
+        meson setup build -Ddemo=false -Dintrospection=false
+        meson install -C build
+    - name: Build
+      env:
+        DESTDIR: out
+      run: |
+        cd gala
+        meson setup build -Ddocumentation=true -Dtests=true
+        ninja -C build
+        ninja -C build install
+    - name: Run Tests
+      run: |
+        cd gala
+        meson test -v -C build
+
   lint:
     runs-on: ubuntu-latest
 
@@ -133,7 +153,6 @@ jobs:
     - name: Lint
       run: |
         io.elementary.vala-lint -d daemon
-        io.elementary.vala-lint -d daemon-gtk3
         io.elementary.vala-lint -d lib
         io.elementary.vala-lint -d plugins
         io.elementary.vala-lint -d src

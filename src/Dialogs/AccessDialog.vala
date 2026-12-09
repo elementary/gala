@@ -43,17 +43,17 @@ public class Gala.AccessDialog : Object {
 
     public static void watch_portal () {
         Bus.watch_name (BusType.SESSION, PANTHEON_PORTAL_NAME, BusNameWatcherFlags.NONE,
-            () => {
-                try {
-                    portal = Bus.get_proxy_sync (BusType.SESSION, PANTHEON_PORTAL_NAME, FDO_PORTAL_PATH);
-                } catch (Error e) {
-                    warning ("can't reach portal session: %s", e.message);
-                }
-            },
-            () => {
-                portal = null;
-            }
+            () => on_name_appeared.begin (),
+            () => portal = null
         );
+    }
+
+    private static async void on_name_appeared () {
+        try {
+            portal = yield Bus.get_proxy (SESSION, PANTHEON_PORTAL_NAME, FDO_PORTAL_PATH);
+        } catch (Error e) {
+            warning ("can't reach portal session: %s", e.message);
+        }
     }
 
     public AccessDialog (string title, string body, string icon) {
