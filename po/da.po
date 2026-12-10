@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: noise\n"
 "Report-Msgid-Bugs-To: https://github.com/elementary/gala/issues\n"
 "POT-Creation-Date: 2026-12-08 20:16+0000\n"
-"PO-Revision-Date: 2026-11-13 21:04+0000\n"
+"PO-Revision-Date: 2026-12-11 22:04+0000\n"
 "Last-Translator: CodeBeats <nicholai67@hotmail.com>\n"
 "Language-Team: Danish <https://l10n.elementaryos.org/projects/desktop/gala/"
 "da/>\n"
@@ -37,10 +37,8 @@ msgid "System Settings…"
 msgstr "Systemindstillinger…"
 
 #: daemon/DBus.vala:124
-#, fuzzy
-#| msgid "System Settings…"
 msgid "Failed to open System Settings"
-msgstr "Systemindstillinger…"
+msgstr "Kunne ikke åbne Systemindstillinger"
 
 #: daemon/DBus.vala:125
 msgid "A handler for the “settings://” URI scheme must be installed."
@@ -64,32 +62,24 @@ msgid "Fallback desktop file for notifications from outdated applications."
 msgstr "Fallback desktop-fil til notifikationer fra forældede applikationer."
 
 #: data/gala.metainfo.xml.in:11
-#, fuzzy
-#| msgid "Multitasking &amp; Window Management"
 msgid "Multitasking & Window Management"
-msgstr "Multitasking &amp; Vindue Administration"
+msgstr "Multitasking & Vindueshåndtering"
 
 #: data/gala.metainfo.xml.in:12
-#, fuzzy
-#| msgid "A window &amp; compositing manager for Pantheon"
 msgid "A window & compositing manager for Pantheon"
-msgstr "En vindues &amp; kompositions administrator til Pantheon"
+msgstr "En vindues & komponerings håndtering til Pantheon"
 
 #: data/gala.metainfo.xml.in:14
-#, fuzzy
-#| msgid ""
-#| "A window &amp; compositing manager based on libmutter and designed by "
-#| "elementary for use with Pantheon."
 msgid ""
 "A window & compositing manager based on libmutter and designed by elementary "
 "for use with Pantheon."
 msgstr ""
-"En vindues &amp; kompositions administrator baseret på libmutter og designet "
-"af elementary til brug med Pantheon."
+"En vindues & kompositions administrator baseret på libmutter og designet af "
+"elementary til brug med Pantheon."
 
 #: data/gala.metainfo.xml.in:24
 msgid "elementary, Inc."
-msgstr "elementary, Incorporated."
+msgstr "elementary, Inc."
 
 #: data/gala.metainfo.xml.in:32 data/gala.metainfo.xml.in:49
 #: data/gala.metainfo.xml.in:65 data/gala.metainfo.xml.in:78
@@ -148,7 +138,7 @@ msgstr ""
 
 #: data/gala.metainfo.xml.in:82
 msgid "Screenshotting a window now includes open menus"
-msgstr ""
+msgstr "Skærmbillede af et vindue inkluderer nu åbne menuer"
 
 #: data/gala.metainfo.xml.in:83
 msgid ""
@@ -234,10 +224,8 @@ msgid "Fix a potential crash when moving windows between workspaces"
 msgstr "Ret potentielt nedbrud når man tager skærmbilleder"
 
 #: data/gala.metainfo.xml.in:411
-#, fuzzy
-#| msgid "Fix notification position after changing DPI"
 msgid "Fix notification animation when entering multitasking view"
-msgstr "Ret notifikations position efter ændring af DPI"
+msgstr "Ret notifikations animationen, når der skiftes til multitasking visning"
 
 #: data/gala.metainfo.xml.in:426
 #, fuzzy
@@ -326,10 +314,9 @@ msgstr ""
 
 #. / TRANSLATORS: %s represents a timestamp here
 #: src/Misc/ScreenshotManager.vala:127
-#, fuzzy, c-format
-#| msgid "Screenshots"
+#, c-format
 msgid "Screenshot from %s"
-msgstr "Skærmbilleder"
+msgstr "Skærmbilleder fra %s"
 
 #. / TRANSLATORS: %s represents a name of file manager
 #: src/Misc/ScreenshotManager.vala:192
@@ -417,16 +404,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/WindowManager.vala:1234
-#, fuzzy
-#| msgid "Display Settings…"
 msgid "Keep new display settings?"
-msgstr "Skærmindstillinger…"
+msgstr "Behold nye skærmindstillinger?"
 
 #: src/WindowManager.vala:1238
-#, fuzzy
-#| msgid "System Settings…"
 msgid "Keep Settings"
-msgstr "Systemindstillinger…"
+msgstr "Behold Indstillinger"
 
 #: src/WindowManager.vala:1239
 msgid "Use Previous Settings"
