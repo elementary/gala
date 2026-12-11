@@ -57,25 +57,41 @@ public class Gala.DwellClickTimer : Clutter.Actor, Clutter.Animatable {
         var seat = backend.get_default_seat ();
         seat.set_pointer_a11y_dwell_click_type (Clutter.PointerA11yDwellClickType.PRIMARY);
 
-        seat.ptr_a11y_timeout_started.connect ((device, type, timeout) => {
-            var scale = Utils.get_ui_scaling_factor (display, display.get_current_monitor ());
-            update_cursor_size (scale);
+        /*
+         * FIXME: Since mutter 49 these signals no longer pass the device, but they still use
+         * VOID:OBJECT,FLAGS,* marshallers, so emitting them to a connected handler crashes.
+         * Emission hooks get correctly typed values and skip the broken marshaller.
+         * https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5435
+         */
+        GLib.Signal.add_emission_hook (GLib.Signal.lookup ("ptr-a11y-timeout-started", typeof (Clutter.Seat)), 0, (ihint, param_values) => {
+            if (param_values[0].get_object () == seat) {
+                var timeout = param_values[2].get_uint ();
 
-            unowned var tracker = display.get_compositor ().get_backend ().get_cursor_tracker ();
-            Graphene.Point coords = {};
-            tracker.get_pointer (out coords, null);
+                var scale = Utils.get_ui_scaling_factor (display, display.get_current_monitor ());
+                update_cursor_size (scale);
 
-            x = coords.x - (width / 2);
-            y = coords.y - (width / 2);
+                unowned var tracker = display.get_compositor ().get_backend ().get_cursor_tracker ();
+                Graphene.Point coords = {};
+                tracker.get_pointer (out coords, null);
 
-            transition.set_duration (timeout);
-            visible = true;
-            transition.start ();
+                x = coords.x - (width / 2);
+                y = coords.y - (width / 2);
+
+                transition.set_duration (timeout);
+                visible = true;
+                transition.start ();
+            }
+
+            return true;
         });
 
-        seat.ptr_a11y_timeout_stopped.connect ((device, type, clicked) => {
-            transition.stop ();
-            visible = false;
+        GLib.Signal.add_emission_hook (GLib.Signal.lookup ("ptr-a11y-timeout-stopped", typeof (Clutter.Seat)), 0, (ihint, param_values) => {
+            if (param_values[0].get_object () == seat) {
+                transition.stop ();
+                visible = false;
+            }
+
+            return true;
         });
     }
 
