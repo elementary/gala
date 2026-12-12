@@ -5,7 +5,7 @@
  *                         2012-2014 Jacob Parker
  */
 
-[DBus (name="org.pantheon.gala")]
+[DBus (name = "io.elementary.gala")]
 public class Gala.DBus {
     private static DBus? instance;
     private static WindowManagerGala wm;
@@ -18,10 +18,10 @@ public class Gala.DBus {
         wm = _wm;
 
         Bus.own_name (
-            SESSION, "io.elementary.gala", NONE, null,
+            SESSION, "io.elementary.gala.WindowDragProvider", NONE, null,
             (connection, name) => {
                 try {
-                    connection.register_object ("/io/elementary/gala", WindowDragProvider.get_instance ());
+                    connection.register_object ("/io/elementary/gala/WindowDragProvider", WindowDragProvider.get_instance ());
                 } catch (Error e) {
                     warning (e.message);
                 }
@@ -56,15 +56,26 @@ public class Gala.DBus {
         );
 
         Bus.own_name (
-            SESSION, "org.pantheon.gala", NONE, null,
+            SESSION, "io.elementary.gala", NONE, null,
             (connection, name) => {
                 if (instance == null) {
                     instance = new DBus ();
                 }
 
                 try {
-                    connection.register_object ("/org/pantheon/gala", instance);
-                    connection.register_object ("/org/pantheon/gala/DesktopInterface", new DesktopIntegration (wm, window_overview));
+                    connection.register_object ("io.elementary.gala", instance);
+                } catch (Error e) {
+                    warning (e.message);
+                }
+            },
+            on_name_lost
+        );
+
+        Bus.own_name (
+            SESSION, "io.elementary.gala.DesktopIntegration", NONE, null,
+            (connection, name) => {
+                try {
+                    connection.register_object ("/io/elementary/gala/DesktopIntegration", new DesktopIntegration (wm, window_overview));
                 } catch (Error e) {
                     warning (e.message);
                 }
