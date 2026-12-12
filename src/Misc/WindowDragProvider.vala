@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name = "io.elementary.desktop.wm.WindowDragProvider")]
+[DBus (name = "io.elementary.gala.WindowDragProvider")]
 public class Gala.WindowDragProvider : Object {
     private static GLib.Once<WindowDragProvider> instance;
     public static WindowDragProvider get_instance () {
