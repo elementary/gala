@@ -291,8 +291,7 @@ public class Gala.InputMethod : Clutter.InputMethod {
         }
 
         if (HIDDEN_TEXT in hints) {
-            // TODO: Probably needs a newer version
-            //  ibus_hints |= IBus.InputHints.HIDDEN_TEXT;
+            ibus_hints |= IBus.InputHints.HIDDEN_TEXT;
         }
 
         input_hints = ibus_hints;
