@@ -71,7 +71,7 @@ gio_unix_dep = dependency('gio-unix-2.0', version: '>= @0@'.format(glib_version_
 gmodule_dep = dependency('gmodule-2.0')
 gee_dep = dependency('gee-0.8')
 gnome_desktop_dep = dependency('gnome-desktop-4')
-ibus_dep = dependency('ibus-1.0')
+ibus_dep = dependency('ibus-1.0', version: '>= 1.5.34')
 gnome_bg_dep = dependency('gnome-bg-4')
 m_dep = cc.find_library('m', required: false)
 posix_dep = vala.find_library('posix', required: false)

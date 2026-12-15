@@ -56,16 +56,10 @@ if get_option('systemd')
     unit_conf.set('bindir', bindir)
 
     configure_file(
-        input: 'gala@wayland.service.in',
-        output: 'io.elementary.gala@wayland.service',
+        input: 'gala.service.in',
+        output: 'io.elementary.gala.service',
         install: true,
         install_dir: systemd_userunitdir,
         configuration: unit_conf
-    )
-
-    install_data(
-        'gala.target',
-        rename: 'io.elementary.gala.target',
-        install_dir: systemd_userunitdir
     )
 endif
