@@ -435,6 +435,10 @@ public class Gala.ScreenshotManager : Object {
             Utils.scale_to_int (main_rect.y - full_rect.y, resource_scale)
         );
         cairo_context.paint ();
+#if HAS_MUTTER51
+        window_image.finish ();
+        bitmap.unmap ();
+#endif
 
         foreach (unowned var transient in transients) {
             var transient_rect = include_frame ? transient.get_buffer_rect () : transient.get_frame_rect ();
@@ -462,6 +466,10 @@ public class Gala.ScreenshotManager : Object {
                 Utils.scale_to_int (transient_rect.y - full_rect.y, resource_scale)
             );
             cairo_context.paint ();
+#if HAS_MUTTER51
+            transient_image.finish ();
+            transient_bitmap.unmap ();
+#endif
         }
 
         if (include_cursor) {
