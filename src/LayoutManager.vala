@@ -7,6 +7,7 @@
 
 public class Gala.LayoutManager : Object {
     public Meta.Display display { private get; construct; }
+    public ModalManager modal_manager { private get; construct; }
     public DaemonManager daemon_manager { private get; construct; }
 
     public Clutter.Stage stage { get; private set; }
