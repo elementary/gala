@@ -31,7 +31,7 @@ public class Gala.DaemonManager : GLib.Object {
         client = new ManagedClient (display, { "gala-daemon" });
 
         client.window_created.connect ((window) => {
-            ManagedClient.make_dock (window);
+            window.set_type (DOCK);
             window.notify["title"].connect ((obj, pspec) => handle_daemon_window ((Meta.Window) obj));
         });
     }
@@ -50,7 +50,7 @@ public class Gala.DaemonManager : GLib.Object {
 
         switch (info[0]) {
             case "MODAL":
-                ManagedClient.make_dock (window);
+                window.set_type (DOCK);
                 window.move_frame (false, 0, 0);
                 window.make_above ();
                 window.stick ();

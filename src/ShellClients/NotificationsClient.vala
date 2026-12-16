@@ -21,7 +21,7 @@ public class Gala.NotificationsClient : Object {
             window.set_data (NOTIFICATION_DATA_KEY, true);
             window.make_above ();
             window.stick ();
-            ManagedClient.make_dock (window);
+            window.set_type (DOCK);
         });
     }
 }
