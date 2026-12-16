@@ -118,7 +118,7 @@ public class Gala.LayoutManager : Object {
         menu_group = new Clutter.Actor ();
         ui_group.add_child (menu_group);
 
-        lock_screen = new LockScreen (wm);
+        lock_screen = new LockScreen (display, modal_manager);
         lock_screen.add_constraint (new Clutter.BindConstraint (stage, SIZE, 0));
         ui_group.add_child (lock_screen);
 

@@ -8,7 +8,8 @@
 public class Gala.LockScreen : Clutter.Actor {
     private const WindowGroup[] ALLOWED_WINDOW_GROUPS = { LOCK_SCREEN, LOCK_SCREEN_SHELL, OVERLAY };
 
-    public WindowManager wm { get; construct; }
+    public Meta.Display display { get; construct; }
+    public ModalManager modal_manager { get; construct; }
 
     public Clutter.Actor window_group { get; private set; }
     public Clutter.Actor shell_group { get; private set; }
@@ -16,12 +17,12 @@ public class Gala.LockScreen : Clutter.Actor {
     private bool active;
     private ModalProxy? modal_proxy;
 
-    public LockScreen (WindowManager wm) {
-        Object (wm: wm);
+    public LockScreen (Meta.Display display, ModalManager modal_manager) {
+        Object (display: display, modal_manager: modal_manager);
     }
 
     construct {
-        var background = new BackgroundContainer (wm.get_display ());
+        var background = new BackgroundContainer (display);
         background.add_effect (new BlurEffect (background, 18));
 
         window_group = new Clutter.Actor ();
@@ -55,13 +56,13 @@ public class Gala.LockScreen : Clutter.Actor {
         if (active) {
             assert (modal_proxy == null);
 
-            modal_proxy = wm.push_modal (this, false);
+            modal_proxy = modal_manager.push_modal (this, false);
             modal_proxy.allow_actions (MEDIA_KEYS | ZOOM | LOCATE_POINTER);
             modal_proxy.allow_window_groups (ALLOWED_WINDOW_GROUPS);
         } else {
             assert (modal_proxy != null);
 
-            wm.pop_modal (modal_proxy);
+            modal_manager.pop_modal (modal_proxy);
             modal_proxy = null;
         }
     }
