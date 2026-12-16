@@ -122,7 +122,7 @@ public class Gala.LayoutManager : Object {
         lock_screen.add_constraint (new Clutter.BindConstraint (stage, SIZE, 0));
         ui_group.add_child (lock_screen);
 
-        modal_group = new ModalGroup (wm, ShellClientsManager.get_instance ());
+        modal_group = new ModalGroup (modal_manager, ShellClientsManager.get_instance ());
         modal_group.add_constraint (new Clutter.BindConstraint (stage, SIZE, 0));
         ui_group.add_child (modal_group);
 

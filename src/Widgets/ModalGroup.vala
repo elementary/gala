@@ -16,7 +16,7 @@
 public class Gala.ModalGroup : Clutter.Actor {
     private const WindowGroup[] ALLOWED_WINDOW_GROUPS = { MODAL, OVERLAY };
 
-    public WindowManager wm { private get; construct; }
+    public ModalManager modal_manager { private get; construct; }
     public ShellClientsManager shell_clients { private get; construct; }
 
     public Clutter.Actor window_group { get; construct; }
@@ -25,8 +25,8 @@ public class Gala.ModalGroup : Clutter.Actor {
     private Gee.Set<Clutter.Actor> dimmed;
     private ModalProxy? modal_proxy = null;
 
-    public ModalGroup (WindowManager wm, ShellClientsManager shell_clients) {
-        Object (wm: wm, shell_clients: shell_clients);
+    public ModalGroup (ModalManager modal_manager, ShellClientsManager shell_clients) {
+        Object (modal_manager: modal_manager, shell_clients: shell_clients);
     }
 
     class construct {
@@ -66,7 +66,7 @@ public class Gala.ModalGroup : Clutter.Actor {
             assert (modal_proxy == null);
 
             visible = true;
-            modal_proxy = wm.push_modal (this, false);
+            modal_proxy = modal_manager.push_modal (this, false);
             modal_proxy.allow_actions (ZOOM | LOCATE_POINTER | SCREENSHOT | SCREENSHOT_AREA | SCREENSHOT_WINDOW);
             modal_proxy.allow_window_groups (ALLOWED_WINDOW_GROUPS);
         }
@@ -100,7 +100,7 @@ public class Gala.ModalGroup : Clutter.Actor {
         }
 
         if (window_group.get_n_children () == 0) {
-            wm.pop_modal (modal_proxy);
+            modal_manager.pop_modal (modal_proxy);
             modal_proxy = null;
 
             var transition = background.get_transition ("opacity");
