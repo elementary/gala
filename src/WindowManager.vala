@@ -58,6 +58,8 @@ namespace Gala {
          */
         public Meta.BackgroundGroup background_group { get; protected set; }
 
+        private ModalManager modal_manager;
+
         private LayoutManager layout_manager;
 
         public ScreenSaverManager? screensaver { get; private set; }
@@ -93,8 +95,6 @@ namespace Gala {
 
         private LockScreenManager lock_screen_manager;
 
-        private Gee.LinkedList<ModalProxy> modal_stack = new Gee.LinkedList<ModalProxy> ();
-
         private Gee.HashSet<Meta.WindowActor> minimizing = new Gee.HashSet<Meta.WindowActor> ();
         private Gee.HashSet<Meta.WindowActor> mapping = new Gee.HashSet<Meta.WindowActor> ();
         private Gee.HashSet<Meta.WindowActor> destroying = new Gee.HashSet<Meta.WindowActor> ();
@@ -120,6 +120,9 @@ namespace Gala {
             BlurManager.init (this);
             daemon_manager = new DaemonManager (get_display ());
             window_menu_manager = new WindowMenuManager (this, daemon_manager);
+
+            modal_manager = new ModalManager (get_display ());
+            modal_manager.notify["modal"].connect (on_focus_window_changed);
 
             show_stage ();
 
@@ -453,74 +456,41 @@ namespace Gala {
          * {@inheritDoc}
          */
         public ModalProxy push_modal (Clutter.Actor actor, bool grab) {
-            var proxy = new ModalProxy ();
-
-            modal_stack.offer_head (proxy);
-
-            if (grab) {
-                proxy.grab = stage.grab (actor);
-            }
-
-            on_focus_window_changed ();
-
-            // modal already active
-            if (modal_stack.size >= 2) {
-                return proxy;
-            }
-
-            get_display ().get_compositor ().disable_unredirect ();
-            return proxy;
+            return modal_manager.push_modal (actor, grab);
         }
 
         /**
          * {@inheritDoc}
          */
         public void pop_modal (ModalProxy proxy) {
-            if (!modal_stack.remove (proxy)) {
-                warning ("Attempted to remove a modal proxy that was not in the stack");
-                return;
-            }
-
-            if (proxy.grab != null) {
-                proxy.grab.dismiss ();
-            }
-
-            on_focus_window_changed ();
-
-            if (is_modal ()) {
-                return;
-            }
-
-            unowned var display = get_display ();
-            display.get_compositor ().enable_unredirect ();
-            display.focus_default_window (display.get_current_time ());
+            modal_manager.pop_modal (proxy);
         }
 
         /**
          * {@inheritDoc}
          */
         public bool is_modal () {
-            return !modal_stack.is_empty;
+            return modal_manager.modal;
         }
 
         /**
          * {@inheritDoc}
          */
         public bool modal_proxy_valid (ModalProxy proxy) {
-            return (proxy in modal_stack);
+            return modal_manager.modal_proxy_valid (proxy);
         }
 
         private void on_focus_window_changed () {
             unowned var display = get_display ();
 
-            if (!is_modal () || modal_stack.peek_head ().grab != null || display.focus_window == null) {
+            if (!modal_manager.modal || modal_manager.is_grabbed () || display.focus_window == null) {
                 return;
             }
 
             if (overridden_window_group.has_key (display.focus_window)) {
                 var overridden_group = overridden_window_group[display.focus_window];
 
-                if (modal_stack.peek_head ().is_window_group_allowed (overridden_group)) {
+                if (modal_manager.is_window_group_allowed (overridden_group)) {
                     return;
                 }
             }
@@ -1213,11 +1183,7 @@ namespace Gala {
         }
 
         public bool filter_action (ModalActions action) {
-            if (!is_modal ()) {
-                return false;
-            }
-
-            return modal_stack.peek_head ().filter_action (action);
+            return modal_manager.filter_action (action);
         }
 
         public override void confirm_display_change () {
