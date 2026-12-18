@@ -1,6 +1,5 @@
 [Unit]
-Description=Gala on Wayland
-# On wayland, force a session shutdown
+Description=Gala
 OnFailure=gnome-session-shutdown.target
 OnFailureJobMode=replace-irreversibly
 CollectMode=inactive-or-failed
@@ -13,8 +12,7 @@ Requisite=gnome-session-initialized.target
 PartOf=gnome-session-initialized.target
 Before=gnome-session-initialized.target
 
-#NOTE: ConditionEnvironment works with systemd >= 246
-ConditionEnvironment=XDG_SESSION_TYPE=%I
+AssertEnvironment=XDG_SESSION_TYPE=wayland
 
 [Service]
 Slice=session.slice

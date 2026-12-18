@@ -6,11 +6,11 @@
  */
 
 public class Gala.DaemonManager : GLib.Object {
-    private const string DAEMON_DBUS_NAME = "org.pantheon.gala.daemon";
-    private const string DAEMON_DBUS_OBJECT_PATH = "/org/pantheon/gala/daemon";
+    private const string DAEMON_DBUS_NAME = "io.elementary.gala.daemon";
+    private const string DAEMON_DBUS_OBJECT_PATH = "/io/elementary/gala/daemon";
     private const int SPACING = 12;
 
-    [DBus (name = "org.pantheon.gala.daemon")]
+    [DBus (name = "io.elementary.gala.daemon")]
     public interface Daemon: GLib.Object {
         public abstract async void show_window_menu (int width, int height, int x, int y) throws Error;
         public abstract async void show_desktop_menu (int display_width, int display_height, int x, int y) throws Error;
@@ -31,7 +31,7 @@ public class Gala.DaemonManager : GLib.Object {
         client = new ManagedClient (display, { "gala-daemon" });
 
         client.window_created.connect ((window) => {
-            ManagedClient.make_dock (window);
+            window.set_type (DOCK);
             window.notify["title"].connect ((obj, pspec) => handle_daemon_window ((Meta.Window) obj));
         });
     }
@@ -50,7 +50,7 @@ public class Gala.DaemonManager : GLib.Object {
 
         switch (info[0]) {
             case "MODAL":
-                ManagedClient.make_dock (window);
+                window.set_type (DOCK);
                 window.move_frame (false, 0, 0);
                 window.make_above ();
                 window.stick ();
