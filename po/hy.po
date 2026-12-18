@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: gala\n"
 "Report-Msgid-Bugs-To: https://github.com/elementary/gala/issues\n"
 "POT-Creation-Date: 2026-12-08 20:16+0000\n"
-"PO-Revision-Date: 2026-12-03 20:04+0000\n"
+"PO-Revision-Date: 2026-12-19 21:04+0000\n"
 "Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
 "Language-Team: Armenian <https://l10n.elementaryos.org/projects/desktop/gala/"
 "hy/>\n"
@@ -126,7 +126,7 @@ msgstr ""
 
 #: data/gala.metainfo.xml.in:67
 msgid "Fixed a frequent crash when using the classic session"
-msgstr "Ուղղվել է հաճախակի խափանումը դասական աշխատաշրջանն օգտագործելիս"
+msgstr "Ուղղվել է հաճախակի խափանումը դասական սեսիան օգտագործելիս"
 
 #: data/gala.metainfo.xml.in:80
 msgid "Show transient windows over their parents in the multitasking view"
@@ -136,8 +136,7 @@ msgstr ""
 
 #: data/gala.metainfo.xml.in:81
 msgid "Added a brand new on screen keyboard for the secure session"
-msgstr ""
-"Անվտանգ աշխատաշրջանի համար ավելացվել է բոլորովին նոր էկրանային ստեղնաշար"
+msgstr "Անվտանգ սեսիայի համար ավելացվել է բոլորովին նոր էկրանային ստեղնաշար"
 
 #: data/gala.metainfo.xml.in:82
 msgid "Screenshotting a window now includes open menus"
