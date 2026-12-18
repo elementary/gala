@@ -45,3 +45,6 @@ po/stamp-po
 src/gala
 build
 debian
+
+subprojects/**/
+subprojects/.wraplock

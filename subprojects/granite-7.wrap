@@ -1,0 +1,4 @@
+[wrap-git]
+url = https://github.com/elementary/granite.git
+revision = granite-7
+depth = 1
