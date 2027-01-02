@@ -9,7 +9,7 @@ install_data(
     install_dir: get_option('sysconfdir') / 'xdg',
 )
 
-i18n.merge_file(
+metainfo_file = i18n.merge_file(
     input: 'gala.metainfo.xml.in',
     output: meson.project_name() + '.metainfo.xml',
     po_dir: meson.project_source_root() / 'po',
@@ -61,5 +61,19 @@ if get_option('systemd')
         install: true,
         install_dir: systemd_userunitdir,
         configuration: unit_conf
+    )
+endif
+
+appstreamcli = find_program('appstreamcli', required: get_option('tests'))
+if appstreamcli.found()
+    test(
+        'validate-metainfo',
+        appstreamcli,
+        args: [
+            'validate',
+            '--no-net',
+            '--strict',
+            metainfo_file
+        ]
     )
 endif
